@@ -153,10 +153,12 @@ public:
     }
 
     bool connected() const noexcept {
+        if (elems_ == nullptr) return false;
         return base_t::connected(elems_);
     }
 
     bool connect() noexcept {
+        if (elems_ == nullptr) return false;
         auto tp = base_t::connect(elems_);
         if (std::get<0>(tp) && std::get<1>(tp)) {
             cursor_ = std::get<2>(tp);
@@ -166,6 +168,7 @@ public:
     }
 
     bool disconnect() noexcept {
+        if (elems_ == nullptr) return false;
         return base_t::disconnect(elems_);
     }
 
